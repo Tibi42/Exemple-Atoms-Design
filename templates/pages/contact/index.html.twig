@@ -1,0 +1,55 @@
+{% extends 'templates/layouts/main-layout.html.twig' %}
+{% set logo = 'Mon Site' %}
+{% set navigation = [
+    {text: 'Accueil', href: '/', active: false},
+    {text: 'À propos', href: '/about', active: false},
+    {text: 'Services', href: '/services', active: false},
+    {text: 'Contact', href: '/contact', active: true},
+    {text: 'Exemples', href: '/atomic-design/button', active: false}
+] %}
+{% set copyright = '© 2025 Mon Site. Tous droits réservés.' %}
+{% set footer_links = [
+    {text: 'Mentions légales', href: '/legal'},
+    {text: 'Politique de confidentialité', href: '/privacy'},
+    {text: 'CGU', href: '/terms'}
+] %}
+
+        
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+      <div>
+        <h1>Contactez-nous</h1>
+        <p>Pour toute question ou demande d'information, veuillez nous contacter via le formulaire ci-dessous.</p>
+        {% include 'molecules/forms/form-field.html.twig' with {
+            'label': 'Nom',
+            'name': 'name',
+            'type': 'text',
+            'placeholder': 'Entrez votre nom',
+            'required': true
+        } %}
+        {% include 'molecules/forms/form-field.html.twig' with {
+            'label': 'Email',
+            'name': 'email',
+            'type': 'email',
+            'placeholder': 'Entrez votre email',
+            'required': true
+        } %}
+        {% include 'molecules/forms/form-field.html.twig' with {
+            'label': 'Message',
+            'name': 'message',
+            'type': 'textarea',
+            'placeholder': 'Votre message ici...',
+            'required': true
+        } %}
+        {% include 'atoms/buttons/button.html.twig' with {
+            'text': 'Envoyer',
+            'type': 'submit',
+            'class': 'btn-primary'
+        } %}
+
+        {% include 'atoms/typography/paragraph.html.twig' with {
+            'text': 'Nous vous répondrons dans les plus brefs délais.'
+        } %}
+    </div>
+{% endblock %}

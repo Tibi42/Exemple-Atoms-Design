@@ -1,0 +1,37 @@
+{% extends 'templates/layouts/main-layout.html.twig' %}
+
+{% set logo = 'Mon Site' %}
+
+{% set copyright = 'mon site' %}
+
+{% set navigation = [
+        {text: 'Accueil', href: '/', active: false},
+        {text: 'À propos', href: '/about', active: true},
+        {text: 'Services', href: '/services', active: false},
+        {text: 'Contact', href: '/contact', active: false},
+        {text: 'Exemples', href: '/atomic-design/button', active: false}
+] %}
+
+{% set footer_links = [
+        {text: 'Mentions légales', href: '/legal'},
+        {text: 'Politique de confidentialité', href: '/privacy'}
+] %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+
+
+    {% include 'atoms/typography/heading.html.twig' with { 
+        'text': ' Presentation de notre equipe',
+        'level': 1,
+        'class': 'about-title'
+    } %}
+
+    {% include 'atoms/typography/paragraph.html.twig'
+    with { 
+        'text': 'Notre equipe de DWWM...'
+    } %}
+
+
+{% endblock %}

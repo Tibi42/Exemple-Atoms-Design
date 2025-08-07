@@ -1,8 +1,22 @@
-{% extends 'base.html.twig' %}
+{% extends 'templates/layouts/main-layout.html.twig' %}
+{% set logo = 'Mon Site' %}
+{% set navigation = [
+    {text: 'Accueil', href: '/', active: false},
+    {text: 'À propos', href: '/about', active: false},
+    {text: 'Services', href: '/services', active: false},
+    {text: 'Contact', href: '/contact', active: false},
+    {text: 'Exemples', href: '/atomic-design/button', active: true}
+] %}
+{% set copyright = '© 2025 Mon Site. Tous droits réservés.' %}
+{% set footer_links = [
+    {text: 'Mentions légales', href: '/legal'},
+    {text: 'Politique de confidentialité', href: '/privacy'},
+    {text: 'CGU', href: '/terms'}
+] %}
 
 {% block title %}Exemple de composant Bouton{% endblock %}
 
-{% block body %}
+{% block content %}
 <div class="container mt-5">
     <h1>Exemples d'utilisation du composant Bouton</h1>
     

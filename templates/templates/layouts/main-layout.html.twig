@@ -10,26 +10,22 @@
     - footer_links (array, optionnel) : Liens du footer
 #}
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title }}</title>
-</head>
-<body>
+{% extends 'base.html.twig' %}
+
+
+
+{% block body %}
     {% include 'organisms/header/main-header.html.twig' with {
         'logo': logo,
         'navigation': navigation
     } %}
-    
+
     <main class="main-content">
-        {{ content|raw }}
+        {% block content %}{% endblock %}
     </main>
-    
+
     {% include 'organisms/footer/main-footer.html.twig' with {
         'copyright': copyright,
         'links': footer_links|default(false)
     } %}
-</body>
-</html>
+{% endblock %}
